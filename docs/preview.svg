@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="564" viewBox="0 0 1200 564" role="img" aria-labelledby="title description">
+  <title id="title">How the receiver handles three deliveries for one paid order</title>
+  <desc id="description">The inbox combines two deliveries of event A. It records event B separately. Both events refer to order 4108, so the worker creates just one local fulfillment record.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #292114; font-size: 21px }
+    .heading { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 31px }
+    .meta { font-size: 18px; fill: #5d533f }
+    .bold { font-weight: 600 }
+    .card { fill: #fdfaf3; stroke: #d6cdbc; stroke-width: 1.5 }
+    .line { stroke: #766a52; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    .green { fill: #2e6b4f }
+    .tag { font-family: ui-monospace, 'Courier New', monospace; fill: #9e3607; font-size: 20px; font-weight: bold }
+  </style>
+  <rect width="1200" height="564" fill="#f4efe5"/>
+  <text x="46" y="66" class="heading">Three deliveries</text>
+  <text x="458" y="66" class="heading">Two inbox events</text>
+  <text x="866" y="66" class="heading">One fulfillment</text>
+  <path d="M46 92h1108" stroke="#d6cdbc" stroke-width="1.5"/>
+
+  <g transform="translate(46 122)">
+    <rect class="card" width="304" height="92" rx="10"/>
+    <text x="21" y="37" class="bold">Event A</text>
+    <text x="21" y="69" class="meta">First delivery</text>
+    <text x="281" y="37" class="tag" text-anchor="end">order.paid</text>
+  </g>
+  <g transform="translate(46 236)">
+    <rect class="card" width="304" height="92" rx="10"/>
+    <text x="21" y="37" class="bold">Event A</text>
+    <text x="21" y="69" class="meta">Delivery retry</text>
+    <text x="281" y="37" class="tag" text-anchor="end">order.paid</text>
+  </g>
+  <g transform="translate(46 350)">
+    <rect class="card" width="304" height="92" rx="10"/>
+    <text x="21" y="37" class="bold">Event B</text>
+    <text x="21" y="69" class="meta">Same order, new event</text>
+    <text x="281" y="37" class="tag" text-anchor="end">order.paid</text>
+  </g>
+
+  <g class="line">
+    <path d="M360 168h23q15 0 15 15v27q0 15 15 15h32m-9-9 9 9-9 9"/>
+    <path d="M360 282h23q15 0 15-15v-27q0-15 15-15" stroke-dasharray="5 7"/>
+    <path d="M360 396h85m-9-9 9 9-9 9"/>
+    <path d="M760 225h31q15 0 15 15v28q0 14 15 14h31m-9-9 9 9-9 9"/>
+    <path d="M760 396h31q15 0 15-15v-85q0-14 15-14"/>
+  </g>
+
+  <g transform="translate(458 162)">
+    <rect class="card" width="292" height="125" rx="10"/>
+    <text x="23" y="39" class="bold">Event A saved</text>
+    <text x="23" y="72" class="meta">The retry gets HTTP 200</text>
+    <text x="23" y="99" class="meta">without another job.</text>
+  </g>
+  <g transform="translate(458 350)">
+    <rect class="card" width="292" height="92" rx="10"/>
+    <text x="23" y="37" class="bold">Event B saved</text>
+    <text x="23" y="69" class="meta">The worker checks again.</text>
+  </g>
+
+  <g transform="translate(866 158)">
+    <rect width="288" height="248" rx="12" fill="#fdfaf3" stroke="#2e6b4f" stroke-width="2"/>
+    <circle cx="144" cy="58" r="31" fill="#e1ede3"/>
+    <path d="m130 58 10 10 18-21" stroke="#2e6b4f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="144" y="129" class="heading" text-anchor="middle">Order 4108</text>
+    <text x="144" y="165" class="green bold" text-anchor="middle">Recorded once</text>
+    <path d="M24 187h240" stroke="#d6cdbc"/>
+    <text x="144" y="220" class="meta" text-anchor="middle">Keyed by order ID</text>
+  </g>
+
+  <path d="M46 478h1108" stroke="#d6cdbc" stroke-width="1.5"/>
+  <text x="46" y="524" class="meta">The inbox checks the event ID. The worker checks the order ID before recording fulfillment.</text>
+</svg>
