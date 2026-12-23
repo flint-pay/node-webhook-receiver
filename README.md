@@ -91,7 +91,7 @@ Only HMAC-enabled endpoints have a signing secret. For a JWT-only endpoint, leav
 - Only `order.paid` has a handler. Other event types are recorded as ignored. For transient failures, the worker makes up to 10 attempts in total. Monitor `failed` and `unavailable` records.
 - Catch-up initially looks back 72 hours. Set `CATCH_UP_LOOKBACK_HOURS` up to 336 hours (14 days). With an endpoint ID, it only finds events with a delivery for that endpoint. Missing permissions or expired payloads can leave records unavailable.
 - SQLite in `data/` is for a single receiver. Protect stored event data and plan retention, monitoring, and a durable queue before using this pattern across servers.
-- This example is for test mode only. It pins `@flintpay/node` to `9.0.0-beta.1`. SDK method names and fields can change.
+- This example is for test mode only. It pins `@flintpay/node` to `9.0.0-beta.2`. SDK method names and fields can change.
 
 ## Related examples and license
 
