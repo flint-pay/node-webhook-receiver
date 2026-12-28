@@ -3,12 +3,11 @@ import assert from 'node:assert/strict';
 import { Flint } from '@flintpay/sdk';
 import { createApp } from '../src/app.ts';
 import { Worker } from '../src/events.ts';
-import { createAuth } from '../src/flint.ts';
 import { Inbox } from '../src/inbox.ts';
 import { envelope, newSecret, signed } from '../tests/unit/support.ts';
 const order = { order_id: 'ord_example_one' };
 const client = new Flint({
-  apiKey:null,
+  apiKey: 'flint_test_demo',
   fetch:async (input, init) => {
     // The worker reads the current order. Answer that read locally and reject anything else.
     assert.equal(init?.method, 'GET');
@@ -20,7 +19,7 @@ const secret = newSecret();
 const inbox = new Inbox(':memory:');
 try {
   const app = createApp({ client, inbox, secrets: [secret] });
-  const worker = new Worker(inbox, { client, auth: createAuth('flint_test_demo') });
+  const worker = new Worker(inbox, client);
   console.info('Simulating a paid order, a retry and a second event for the same order.');
   for (const [id, duplicate] of [
     ['whev_example_one', false],
