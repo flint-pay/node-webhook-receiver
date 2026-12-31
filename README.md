@@ -4,7 +4,7 @@ If you sell with Stripe, you may already use webhooks to send paid orders to a w
 
 This receiver accepts **Flint Pay webhooks**. Keep Stripe events on your existing Stripe endpoint. The example records fulfillment in a local database. It doesn't ship goods, contact a warehouse, or update fulfillment in Flint.
 
-[Sign up for Flint Pay](https://app.withflintpay.com/sign-up?ref=github-node-webhook-receiver) · [Webhook guide](https://developers.withflintpay.com/docs/guides/webhooks) · [All examples](https://github.com/flint-pay/examples)
+[Sign up for Flint Pay](https://app.withflintpay.com/sign-up?ref=github-node-webhook-receiver) · [Webhook guide](https://developers.withflintpay.com/docs/guides/webhooks?ref=github-node-webhook-receiver) · [All examples](https://github.com/flint-pay/examples)
 
 ![A paid order generates two distinct events and a retry. The receiver saves both events and records one fulfillment for the order.](docs/preview.svg)
 
@@ -45,7 +45,7 @@ Run `cp .env.example .env`. Set `FLINT_API_KEY` to your Flint sandbox test key a
 | `commerce.orders.read` | Read the order and retrieve order event payloads during catch-up. |
 | `webhooks.write` | Register an endpoint, rotate its signing secret, resend a delivery, or send a test event. |
 
-Use a separate database for each sandbox. This receiver verifies [HMAC signatures](https://developers.withflintpay.com/docs/guides/webhooks#verify-an-hmac-delivery). The default Flint CLI listener uses JWTs, so forwarding its events here will fail. Use `npm run demo` for a local test without a public URL.
+Use a separate database for each sandbox. This receiver verifies [HMAC signatures](https://developers.withflintpay.com/docs/guides/webhooks?ref=github-node-webhook-receiver#verify-an-hmac-delivery). The default Flint CLI listener uses JWTs, so forwarding its events here will fail. Use `npm run demo` for a local test without a public URL.
 
 ### Register a public HTTPS endpoint
 
