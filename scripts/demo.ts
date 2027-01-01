@@ -8,7 +8,7 @@ import { envelope, newSecret, signed } from '../tests/unit/support.ts';
 const order = { order_id: 'ord_example_one' };
 const client = new Flint({
   apiKey: 'flint_test_demo',
-  fetch:async (input, init) => {
+  fetch: async (input, init) => {
     // The worker reads the current order. Answer that read locally and reject anything else.
     assert.equal(init?.method, 'GET');
     assert.equal(new URL(String(input)).pathname, '/v1/orders/' + order.order_id);
